@@ -4,7 +4,7 @@ from typing import Any
 
 import awkward as ak  # type: ignore[import-untyped]
 import numpy as np
-from hepflow.runtime.engine import eval_expr
+from hepflow.expr import eval_expr
 
 TABULAR_EXPLODE_SPEC = {
     "name": "workshop.tabular.explode",
