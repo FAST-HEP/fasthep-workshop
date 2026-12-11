@@ -12,6 +12,12 @@ stays empty.
 
 ## [Unreleased]
 
+## [2026.12.1] - 2026-12-11
+
+### Fixed
+
+- **transforms**: Import eval_expr from hepflow.expr (2026-12-04)
+
 ## [2026.11.1] - 2026-11-02
 
 ### Changed
