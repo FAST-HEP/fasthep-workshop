@@ -75,7 +75,6 @@ def run_console_table(
     return OutputResult(
         kind="table",
         path=str(output_path or ""),
-        format="text",
         metadata={
             "rows": len(rows),
             "columns": [item["field"] for item in column_specs],
