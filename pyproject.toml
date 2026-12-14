@@ -28,6 +28,7 @@ dependencies = [
 [project.optional-dependencies]
 test = [
     "pytest",
+    "types-PyYAML",
 ]
 
 docs = [
