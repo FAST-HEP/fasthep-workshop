@@ -13,11 +13,12 @@ sources:
     tree: events
     stream_type: event_stream
 
-observers:
+hooks:
   - kind: hep.schema_snapshot
+    scope: node
     at:
       - stage.SelectDimuonEvents
-    out: schema
+    params: {out: schema}
 
 analysis:
   stages:

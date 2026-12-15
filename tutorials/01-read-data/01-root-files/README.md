@@ -60,7 +60,7 @@ Look at:
 ## 5. What happened?
 
 FAST-HEP resolved the dataset entry, read selected branches from the ROOT tree
-with the `root_tree` source, and ran a schema observer on the resulting event
+with the `root_tree` source, and ran a schema snapshot hook on the resulting event
 stream.
 
 ## Expected outputs

@@ -145,7 +145,7 @@ def test_examples_compile(workflow_path: Path, tmp_path: Path) -> None:
         plan.registry["sources"]["workshop.toy_source"]["impl"]
         == "fasthep_workshop.sources.toy_source:run_toy_source"
     )
-    assert "hep.schema_snapshot" in plan.registry["observers"]
+    assert "hep.schema_snapshot" in plan.registry["hooks"]
     assert "hep.render.hist1d" in plan.registry["sinks"]
 
 
@@ -171,7 +171,7 @@ def test_read_data_tutorials_compile(workflow_path: Path, tmp_path: Path) -> Non
 
     read_node = next(node for node in plan.nodes if node.id == "read.events")
     assert read_node.impl == "root_tree"
-    assert "hep.schema_snapshot" in plan.registry["observers"]
+    assert "hep.schema_snapshot" in plan.registry["hooks"]
 
 
 @pytest.mark.parametrize("workflow_path", TRANSFORM_DATA_TUTORIAL_WORKFLOW_PATHS)
@@ -183,7 +183,7 @@ def test_transform_data_tutorials_compile(workflow_path: Path, tmp_path: Path) -
 
     read_node = next(node for node in plan.nodes if node.id == "read.events")
     assert read_node.impl == "root_tree"
-    assert "hep.schema_snapshot" in plan.registry["observers"]
+    assert "hep.schema_snapshot" in plan.registry["hooks"]
 
 
 @pytest.mark.parametrize("workflow_path", SUMMARISE_DATA_TUTORIAL_WORKFLOW_PATHS)
@@ -254,10 +254,14 @@ def test_transform_derived_columns_tutorial_runs_with_event_arrays(
 
     assert result.success
     summary = yaml.safe_load((outdir / "run_summary.yaml").read_text(encoding="utf-8"))
-    output_types = {
-        item["type"]
-        for partition in summary["partitions"]
-        for item in partition["outputs"]
-        if item["node"] == "read.events"
+    reports = [
+        report
+        for hook in summary["hooks"]["enabled"]
+        if hook["kind"] == "hep.schema_snapshot"
+        for report in hook["results"]["reports"]
+    ]
+    assert {report["node"] for report in reports} == {
+        "read.events",
+        "stage.DerivedMuonColumns",
     }
-    assert output_types == {"Array"}
+    assert all(Path(report["path"]).exists() for report in reports)

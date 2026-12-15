@@ -26,10 +26,11 @@ sources:
     tree: events
     stream_type: event_stream
 
-observers:
+hooks:
   - kind: hep.schema_snapshot
+    scope: node
     at: [read.events, stage.DefinePt]
-    out: schema
+    params: {out: schema}
 
 styles:
   pt_plot:

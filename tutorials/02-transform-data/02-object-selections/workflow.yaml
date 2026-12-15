@@ -23,10 +23,11 @@ sources:
       - Muon_Iso
       - triggerIsoMu24
 
-observers:
+hooks:
   - kind: hep.schema_snapshot
+    scope: node
     at: [read.events, stage.DerivedMuonColumns, stage.SelectDimuonEvents]
-    out: schema
+    params: {out: schema}
 
 analysis:
   stages:

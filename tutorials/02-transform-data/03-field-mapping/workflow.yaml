@@ -21,10 +21,11 @@ sources:
     start: 0
     stop: 1000
 
-observers:
+hooks:
   - kind: hep.schema_snapshot
+    scope: node
     at: [read.events, stage.TriggerSelection]
-    out: schema
+    params: {out: schema}
 
 fields:
   analysis_trigger: {stream: events, branch: "triggerIsoMu24"}
