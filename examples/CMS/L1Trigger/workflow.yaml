@@ -90,10 +90,11 @@ fields:
   reco_jetEta:    {stream: events, branch: "reco.eta"}
   reco_jetPhi:    {stream: events, branch: "reco.phi"}
 
-observers:
+hooks:
   - kind: hep.schema_snapshot
+    scope: node
     at: [join.events, project.events, stage.MatchJets]
-    out: schema
+    params: {out: schema}
 
 analysis:
   stages:

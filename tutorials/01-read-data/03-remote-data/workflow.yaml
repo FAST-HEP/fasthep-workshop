@@ -20,7 +20,8 @@ sources:
     start: 0
     stop: 1000
 
-observers:
+hooks:
   - kind: hep.schema_snapshot
+    scope: node
     at: [read.events]
-    out: schema
+    params: {out: schema}
