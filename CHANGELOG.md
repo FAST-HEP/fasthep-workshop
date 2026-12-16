@@ -12,6 +12,12 @@ stays empty.
 
 ## [Unreleased]
 
+## [2026.12.2] - 2026-12-16
+
+### Added
+
+- **Breaking**: **workflows**: Bind schema snapshots as hooks instead of observers (2026-12-15)
+
 ## [2026.12.1] - 2026-12-11
 
 ### Fixed
