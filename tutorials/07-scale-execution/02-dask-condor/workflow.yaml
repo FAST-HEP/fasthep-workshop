@@ -17,7 +17,7 @@ execution:
     workers: 10
     worker_start_timeout: 120
   environment:
-    type: packed-pixi
+    type: packed-env
     mode: prefix
     source: current
   staging:

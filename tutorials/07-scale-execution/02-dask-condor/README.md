@@ -45,7 +45,7 @@ The worker environment is packed from the Python prefix running FAST-HEP:
 ```yaml
 execution:
   environment:
-    type: packed-pixi
+    type: packed-env
     mode: prefix
     source: current
   staging:
@@ -56,6 +56,11 @@ FAST-HEP checks that this prefix can import `distributed` and `hepflow`, packs
 it, unpacks it locally, runs `conda-unpack`, and repeats the import check before
 submitting worker jobs. Transfer staging copies only the execution bundles the
 worker needs, not the complete output directory.
+
+`packed-env` with `mode: prefix` packs the running prefix, so no `pixi pack`
+archive is needed. Where the workers can see a prefix on a shared filesystem,
+`type: shared-prefix` is the alternative and needs neither packing nor pixi; the
+`fasthep-distributed` documentation page "Worker environments" describes both.
 
 If this fails before a worker job appears in `condor_q`, inspect the Python and
 Dask layer. Missing `dask-jobqueue` is reported explicitly by the backend. If a
