@@ -12,6 +12,12 @@ stays empty.
 
 ## [Unreleased]
 
+## [2026.12.3] - 2026-12-16
+
+### Fixed
+
+- **deps**: Require the 2026.12.3 packages for the packed-env tutorial (2026-12-16)
+
 ## [2026.12.2] - 2026-12-16
 
 ### Added

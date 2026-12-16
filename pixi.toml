@@ -27,12 +27,12 @@ default = ["released"]
 docs = ["docs"]
 
 [feature.released.pypi-dependencies]
-fasthep-flow = {version = "==2026.12.2"}
-fasthep-distributed = "==2026.12.2"
+fasthep-flow = {version = "==2026.12.3"}
+fasthep-distributed = "==2026.12.3"
 fasthep-carpenter = "==2026.12.2"
 fasthep-curator = "==2026.12.2"
 fasthep-render = "==2026.12.2"
-fasthep-toolbench = "==2026.12.1"
+fasthep-toolbench = "==2026.12.3"
 fasthep-cli = "==2026.12.1"
 fasthep-workshop = { path = ".", editable = true }
 uproot-browser = "*"
